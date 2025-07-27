@@ -1,0 +1,30 @@
+# Node modules
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environnements
+.env
+.env.*
+
+# Bases de données
+*.sqlite
+*.db
+
+# Builds
+build/
+dist/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Systèmes
+.DS_Store
+Thumbs.db
+
+# Autres
+coverage/ 
