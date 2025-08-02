@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "postgres",
+    "password": "iXHK9jDv4Lp9!Qy",
+    "database": "localization_platform_dev",
+    "host": "127.0.0.1",
+    "dialect": "postgres"
+  },
+  "test": {
+    "username": "postgres",
+    "password": "iXHK9jDv4Lp9!Qy",
+    "database": "localization_platform_test",
+    "host": "127.0.0.1",
+    "dialect": "postgres"
+  },
+  "production": {
+    "username": "postgres",
+    "password": "iXHK9jDv4Lp9!Qy",
+    "database": "localization_platform_prod",
+    "host": "127.0.0.1",
+    "dialect": "postgres"
+  }
+}

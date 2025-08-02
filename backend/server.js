@@ -11,7 +11,7 @@ const startServer = async () => {
     console.log('✅ Database connected successfully');
 
     // Sync database (create tables)
-    await sequelize.sync({ alter: true });
+    //await sequelize.sync({ alter: true });
     console.log('✅ Database synchronized');
 
     // Start server

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { Project } = require('../models');
+const { Project, Canton } = require('../models');
 const { authenticateToken } = require('../middleware/auth');
 
 // GET /api/projects - Get all projects for the authenticated user
@@ -8,7 +8,8 @@ router.get('/', authenticateToken, async (req, res) => {
   try {
     const projects = await Project.findAll({
       where: { user_id: req.user.id },
-      order: [['created_at', 'DESC']]
+      order: [['created_at', 'DESC']],
+      include: [{ model: Canton }]
     });
     res.json(projects);
   } catch (error) {
@@ -41,17 +42,18 @@ router.get('/:id', authenticateToken, async (req, res) => {
 // POST /api/projects - Create a new project
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const { title, description, status, latitude, longitude, address } = req.body;
+    const { title, description, status, cantonIds } = req.body;
     
     const project = await Project.create({
       title,
       description,
       status: status || 'planning',
-      latitude,
-      longitude,
-      address,
       user_id: req.user.id
     });
+    
+    if (cantonIds && cantonIds.length > 0) {
+      await project.setCantons(cantonIds);
+    }
     
     res.status(201).json(project);
   } catch (error) {
@@ -80,18 +82,19 @@ router.put('/:id', authenticateToken, async (req, res) => {
       return res.status(404).json({ message: 'Project not found' });
     }
     
-    const { title, description, status, latitude, longitude, address } = req.body;
+    const { title, description, status, cantonIds } = req.body;
     
-    await project.update({
-      title,
-      description,
-      status,
-      latitude,
-      longitude,
-      address
+    await project.update({ title, description, status });
+
+    if (cantonIds) {
+      await project.setCantons(cantonIds);
+    }
+
+    const projects = await Project.findAll({
+      include: [{ model: Canton }]
     });
     
-    res.json(project);
+    res.json(projects);
   } catch (error) {
     console.error('Error updating project:', error);
     if (error.name === 'SequelizeValidationError') {
@@ -126,4 +129,8 @@ router.delete('/:id', authenticateToken, async (req, res) => {
   }
 });
 
-module.exports = router; 
+module.exports = router;
+
+// To run migrations
+// npx sequelize-cli db:migrate:undo:all
+// npx sequelize-cli db:migrate
